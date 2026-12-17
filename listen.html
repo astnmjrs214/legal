@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listen</title>
+<meta name="description" content="Listen on Spotify, Apple Music, Deezer and more.">
+<meta property="og:title" content="Listen now">
+<meta property="og:description" content="Pick your service and press play.">
+<meta property="og:type" content="music.album">
+<meta name="theme-color" content="#0b0f17">
+<!--
+  The listen page behind a shared release link (the app's own smart link).
+  Cover, title, artist and the store links come from
+  supabase/functions/release-card; the links are found from the release's UPC
+  by supabase/functions/release-links. Before release day it shows the date.
+  Only what the stores show anyway; nothing from inside the app.
+-->
+<style>
+  :root {
+    --bg: #0b0f17; --card: #141b27; --line: #243047; --fg: #eef2f8; --muted: #9aa6ba;
+    --accent: #e2be86; --on-accent: #0b0f17;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  #bg { position: fixed; inset: -40px; background: center / cover no-repeat; filter: blur(40px) brightness(.35); z-index: -1; }
+  main { width: 100%; max-width: 420px; display: grid; gap: 18px; }
+  .card { background: rgba(20,27,39,.88); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+  .cover { aspect-ratio: 1 / 1; background: #1b2434 center / cover no-repeat; }
+  .body { padding: 18px 20px 20px; display: grid; gap: 14px; }
+  .kind { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { margin: 2px 0 0; font-size: 28px; line-height: 1.15; text-wrap: balance; }
+  .artist { margin: 0; color: var(--muted); font-size: 17px; }
+  .stores { display: grid; gap: 10px; }
+  a.store { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: var(--fg);
+    border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-height: 52px; font-weight: 600; }
+  a.store span { color: var(--accent); font-weight: 700; }
+  a.store:focus-visible, a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .soon { margin: 0; color: var(--fg); }
+  .fine { text-align: center; color: var(--muted); font-size: 12px; margin: 0; }
+  a.btn { display: block; text-align: center; text-decoration: none; font-weight: 700; border-radius: 14px; padding: 15px 16px; font-size: 16px; border: 1px solid var(--line); color: var(--fg); }
+  .empty { padding: 28px 22px; text-align: center; display: grid; gap: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main>
+  <section class="card" id="card" hidden aria-live="polite">
+    <div class="cover" id="cover" role="img" aria-label="Cover art"></div>
+    <div class="body">
+      <div>
+        <div class="kind" id="kind">New music</div>
+        <h1 id="title"></h1>
+        <p class="artist" id="artist"></p>
+      </div>
+      <p class="soon" id="soon" hidden></p>
+      <nav class="stores" id="stores" aria-label="Listen on"></nav>
+    </div>
+  </section>
+
+  <section class="card empty" id="missing" hidden>
+    <h1>This release isn't available</h1>
+    <p class="artist">The link may be old, or the release was taken down.</p>
+  </section>
+
+  <a class="btn" id="get" href="https://apps.apple.com/us/app/musicmergers/id6805551376">Made with Music Mergers · Get the app</a>
+  <p class="fine">Independent music, released by the artist.</p>
+</main>
+<script>
+(function () {
+  var FN = 'https://uttjdlkdkrlsrgiixbqp.supabase.co/functions/v1/release-card';
+  var r = (new URLSearchParams(location.search).get('r') || '').trim();
+  var valid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(r);
+  if (/android/i.test(navigator.userAgent || '')) {
+    document.getElementById('get').href = 'https://play.google.com/store/apps/details?id=com.musicmergers.app';
+  }
+  function missing() { document.getElementById('missing').hidden = false; }
+  if (!valid) { missing(); return; }
+
+  function storeRow(label, href) {
+    var a = document.createElement('a');
+    a.className = 'store'; a.href = href; a.rel = 'noopener'; a.target = '_blank';
+    a.appendChild(document.createTextNode(label));
+    var s = document.createElement('span'); s.textContent = 'Play'; a.appendChild(s);
+    return a;
+  }
+  function niceDate(iso) {
+    var p = String(iso || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return null;
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2])).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  fetch(FN + '?r=' + encodeURIComponent(r))
+    .then(function (res) { return res.ok ? res.json() : { available: false }; })
+    .then(function (d) {
+      if (!d || !d.available) { missing(); return; }
+      document.title = d.title + (d.artist ? ' by ' + d.artist : '');
+      document.getElementById('title').textContent = d.title;
+      document.getElementById('artist').textContent = d.artist || '';
+      if (d.type) document.getElementById('kind').textContent = d.live ? 'Out now · ' + d.type : 'Coming soon · ' + d.type;
+      if (d.cover) {
+        var c = 'url("' + String(d.cover).replace(/"/g, '%22') + '")';
+        document.getElementById('cover').style.backgroundImage = c;
+        document.getElementById('bg').style.backgroundImage = c;
+      }
+      var stores = document.getElementById('stores');
+      (d.links || []).forEach(function (l) { stores.appendChild(storeRow(l.store, l.url)); });
+      if (d.live && d.search) {
+        var q = encodeURIComponent(d.search);
+        if (!(d.links || []).some(function (l) { return l.store === 'Spotify'; })) stores.appendChild(storeRow('Spotify', 'https://open.spotify.com/search/' + q));
+        stores.appendChild(storeRow('YouTube Music', 'https://music.youtube.com/search?q=' + q));
+        if (!(d.links || []).some(function (l) { return l.store === 'Apple Music'; })) stores.appendChild(storeRow('Apple Music', 'https://music.apple.com/us/search?term=' + q));
+      }
+      if (!d.live) {
+        var when = niceDate(d.releaseDate);
+        var soon = document.getElementById('soon');
+        soon.textContent = when ? 'Out ' + when + '. Come back on release day: the links appear here.' : 'Coming soon. The links appear here on release day.';
+        soon.hidden = false;
+      }
+      document.getElementById('card').hidden = false;
+    })
+    .catch(missing);
+})();
+</script>
+</body>
+</html>

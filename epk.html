@@ -11,8 +11,9 @@
 <meta name="theme-color" content="#0b0f17">
 <!--
   The page behind a shared EPK link. It shows a teaser card (photo, name,
-  genres, one line) from supabase/functions/epk-card and sends people into the
-  app for the rest: the music, the numbers, contact and shows live there.
+  genres, one line) and the member's live releases from
+  supabase/functions/epk-card; each release opens its listen page, so this
+  works as a link in bio. Numbers, contact and shows stay in the app.
   Only EPKs whose owner switched the shareable link on, and never a minor's.
 -->
 <style>
@@ -49,6 +50,15 @@
   a.secondary { border: 1px solid var(--line); color: var(--fg); }
   a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .fine { text-align: center; color: var(--muted); font-size: 12px; margin: 0; }
+  .music { display: grid; gap: 10px; }
+  .music h2 { margin: 4px 0 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  a.rel { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-radius: 14px; padding: 8px 14px 8px 8px; min-height: 64px; }
+  a.rel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .art { width: 48px; height: 48px; border-radius: 8px; background: #1b2434 center / cover no-repeat; flex: none; }
+  .rt { flex: 1; min-width: 0; }
+  .rt b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rt span { color: var(--muted); font-size: 13px; }
+  .play { color: var(--accent); font-weight: 700; font-size: 14px; }
   .empty { padding: 28px 22px; text-align: center; display: grid; gap: 8px; }
   .empty h1 { font-size: 24px; }
   [hidden] { display: none !important; }
@@ -69,8 +79,12 @@
       <div class="chips" id="genres"></div>
       <p class="pitch" id="pitch" hidden></p>
       <p class="city" id="city" hidden></p>
+      <div class="music" id="music" hidden>
+        <h2>Music</h2>
+        <nav id="releases" aria-label="Releases"></nav>
+      </div>
       <div class="locked">
-        <b>Their music, story and live dates are in the app.</b>
+        <b id="lockedHead">Their music, story and live dates are in the app.</b>
         <span>Listen, see where they are playing, and connect with them there.</span>
       </div>
     </div>
@@ -117,6 +131,27 @@
       });
       if (d.pitch) { var p = document.getElementById('pitch'); p.textContent = d.pitch; p.hidden = false; }
       if (d.city) { var c = document.getElementById('city'); c.textContent = d.city; c.hidden = false; }
+      var rels = (d.releases || []).filter(function (r) { return r && /^[0-9a-f-]{36}$/i.test(r.id) && r.title; });
+      if (rels.length) {
+        var list = document.getElementById('releases');
+        list.style.display = 'grid'; list.style.gap = '10px';
+        rels.forEach(function (r) {
+          var a = document.createElement('a'); a.className = 'rel';
+          a.href = 'listen.html?r=' + encodeURIComponent(r.id);
+          var art = document.createElement('div'); art.className = 'art'; art.setAttribute('aria-hidden', 'true');
+          if (r.cover) art.style.backgroundImage = 'url("' + String(r.cover).replace(/"/g, '%22') + '")';
+          var t = document.createElement('div'); t.className = 'rt';
+          var b = document.createElement('b'); b.textContent = r.title;
+          var sm = document.createElement('span'); sm.textContent = [r.type, r.year].filter(Boolean).join(' \u00b7 ');
+          t.appendChild(b); t.appendChild(sm);
+          var pl = document.createElement('span'); pl.className = 'play'; pl.textContent = 'Listen';
+          a.appendChild(art); a.appendChild(t); a.appendChild(pl);
+          a.setAttribute('aria-label', 'Listen to ' + r.title);
+          list.appendChild(a);
+        });
+        document.getElementById('music').hidden = false;
+        document.getElementById('lockedHead').textContent = 'Their story and live dates are in the app.';
+      }
       if (d.appPath) document.getElementById('open').href = 'musicmergers://' + encodeURIComponent(d.appPath);
       document.getElementById('card').hidden = false;
     })

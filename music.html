@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Music</title>
+<meta name="description" content="Every release, one link. Pick a song and press play.">
+<meta property="og:title" content="All my music">
+<meta property="og:description" content="Every release, one link. Pick a song and press play.">
+<meta property="og:type" content="music.musician">
+<meta name="theme-color" content="#0b0f17">
+<!--
+  A member's link in bio: their name and every live release, newest first,
+  from supabase/functions/artist-music. Each release opens its listen page
+  (listen.html). Only the member's own released music; nothing from inside
+  the app.
+-->
+<style>
+  :root {
+    --bg: #0b0f17; --line: #243047; --fg: #eef2f8; --muted: #9aa6ba; --accent: #e2be86;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh; display: flex; justify-content: center;
+    padding: max(32px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  #bg { position: fixed; inset: -40px; background: center / cover no-repeat; filter: blur(40px) brightness(.3); z-index: -1; }
+  main { width: 100%; max-width: 420px; display: grid; gap: 18px; align-content: start; }
+  header { text-align: center; display: grid; gap: 4px; padding: 8px 0 4px; }
+  .kind { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { margin: 0; font-size: 32px; line-height: 1.15; text-wrap: balance; }
+  nav { display: grid; gap: 10px; }
+  a.rel { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--fg);
+    background: rgba(20,27,39,.88); border: 1px solid var(--line); border-radius: 16px; padding: 10px 16px 10px 10px; min-height: 76px; }
+  a.rel:focus-visible, a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .art { width: 56px; height: 56px; border-radius: 10px; background: #1b2434 center / cover no-repeat; flex: none; }
+  .rt { flex: 1; min-width: 0; }
+  .rt b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rt span { color: var(--muted); font-size: 13px; }
+  .play { color: var(--accent); font-weight: 700; font-size: 14px; }
+  a.btn { display: block; text-align: center; text-decoration: none; font-weight: 700; border-radius: 14px; padding: 15px 16px; font-size: 16px; border: 1px solid var(--line); color: var(--fg); }
+  .fine { text-align: center; color: var(--muted); font-size: 12px; margin: 0; }
+  .empty { background: rgba(20,27,39,.88); border: 1px solid var(--line); border-radius: 24px; padding: 28px 22px; text-align: center; display: grid; gap: 8px; }
+  .empty h1 { font-size: 24px; }
+  .empty p { margin: 0; color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main>
+  <header id="head" hidden>
+    <div class="kind">Music</div>
+    <h1 id="name"></h1>
+  </header>
+  <nav id="releases" aria-label="Releases" aria-live="polite"></nav>
+
+  <section class="empty" id="missing" hidden>
+    <h1>No music here yet</h1>
+    <p>The link may be old, or nothing is out yet.</p>
+  </section>
+
+  <a class="btn" id="get" href="https://apps.apple.com/us/app/musicmergers/id6805551376">Made with Music Mergers · Get the app</a>
+  <p class="fine">Independent music, released by the artist.</p>
+</main>
+<script>
+(function () {
+  var FN = 'https://uttjdlkdkrlsrgiixbqp.supabase.co/functions/v1/artist-music';
+  var a = (new URLSearchParams(location.search).get('a') || '').trim();
+  var valid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(a);
+  if (/android/i.test(navigator.userAgent || '')) {
+    document.getElementById('get').href = 'https://play.google.com/store/apps/details?id=com.musicmergers.app';
+  }
+  function missing() { document.getElementById('missing').hidden = false; }
+  if (!valid) { missing(); return; }
+
+  fetch(FN + '?a=' + encodeURIComponent(a))
+    .then(function (res) { return res.ok ? res.json() : { available: false }; })
+    .then(function (d) {
+      var rels = ((d && d.releases) || []).filter(function (r) { return r && /^[0-9a-f-]{36}$/i.test(r.id) && r.title; });
+      if (!d || !d.available || !rels.length) { missing(); return; }
+      if (d.name) {
+        document.title = d.name + ' · Music';
+        document.getElementById('name').textContent = d.name;
+        document.getElementById('head').hidden = false;
+      }
+      var withCover = rels.filter(function (r) { return r.cover; })[0];
+      if (withCover) document.getElementById('bg').style.backgroundImage = 'url("' + String(withCover.cover).replace(/"/g, '%22') + '")';
+      var list = document.getElementById('releases');
+      rels.forEach(function (r) {
+        var el = document.createElement('a'); el.className = 'rel';
+        el.href = 'listen.html?r=' + encodeURIComponent(r.id);
+        el.setAttribute('aria-label', 'Listen to ' + r.title);
+        var art = document.createElement('div'); art.className = 'art'; art.setAttribute('aria-hidden', 'true');
+        if (r.cover) art.style.backgroundImage = 'url("' + String(r.cover).replace(/"/g, '%22') + '")';
+        var t = document.createElement('div'); t.className = 'rt';
+        var b = document.createElement('b'); b.textContent = r.title;
+        var s = document.createElement('span'); s.textContent = [r.type, r.year].filter(Boolean).join(' \u00b7 ');
+        t.appendChild(b); t.appendChild(s);
+        var p = document.createElement('span'); p.className = 'play'; p.textContent = 'Listen';
+        el.appendChild(art); el.appendChild(t); el.appendChild(p);
+        list.appendChild(el);
+      });
+    })
+    .catch(missing);
+})();
+</script>
+</body>
+</html>

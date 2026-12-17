@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your music stays yours</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(14px, 3vw, 40px); align-items: center; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(8px, 1.6vh, 14px); }
+  li { display: flex; gap: 12px; align-items: flex-start; font-size: clamp(14px, min(1.6vw, 2.4vh), 17px); line-height: 1.45; }
+  li::before { content: ''; flex: 0 0 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--gold); }
+  .price h3 { font-size: clamp(28px, min(4vw, 6vh), 44px); font-weight: 800; }
+  .price h3 span { font: 500 15px 'Inter', sans-serif; color: var(--muted); }
+  .price p + p { margin-top: 8px; }
+  .link { color: var(--gold); font-weight: 600; text-decoration: none; }
+  @media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="section">
+  <p class="eyebrow">Built for independent talent</p>
+  <div class="split">
+    <div>
+      <h2 style="margin-bottom: clamp(10px,2vh,18px)">Your music stays yours.</h2>
+      <ul>
+        <li>You own your masters and your songs.</li>
+        <li>A person reviews every release before it goes out.</li>
+        <li>We never train AI on your music.</li>
+        <li>Every A&amp;R is vetted before they can listen.</li>
+      </ul>
+      <p style="margin-top: clamp(10px,2vh,18px)"><a class="link" href="https://legal.musicmergers.app/trust.html" target="_blank" rel="noopener">How we protect your music</a></p>
+    </div>
+    <div class="card price">
+      <p class="eyebrow" style="margin-bottom:10px">Membership</p>
+      <h3>$9.99 <span>a month</span></h3>
+      <p>Everything above, for artists, songwriters and producers. Cancel any time and your releases stay up.</p>
+      <p>A&amp;R access is by application.</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

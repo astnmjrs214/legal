@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the app</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  .section { align-items: center; text-align: center; }
+  .qrs { display: flex; gap: 20px; justify-content: center; }
+  .qr { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 10px; }
+  .qr img { width: min(22vh, 150px); height: auto; background: #fff; border-radius: 10px; display: block; }
+  .qr span { display: block; margin-top: 8px; font: 600 14px 'Inter', sans-serif; }
+  .buttons { justify-content: center; }
+  .on-phone { display: none; }
+  html[data-platform="ios"] .qrs, html[data-platform="android"] .qrs { display: none; }
+  html[data-platform="ios"] .on-desktop, html[data-platform="android"] .on-desktop { display: none; }
+  html[data-platform="ios"] .on-phone, html[data-platform="android"] .on-phone { display: block; }
+  @media (max-width: 720px) { .qrs { display: none; } .on-desktop { display: none; } .on-phone { display: block; } .buttons { width: 100%; max-width: 420px; flex-direction: column; } }
+</style>
+</head>
+<body>
+<main class="section">
+  <p class="eyebrow">Get the app</p>
+  <h2>Your next release starts here.</h2>
+  <p class="lead on-desktop">Scan with your phone camera, or use the buttons.</p>
+  <p class="lead on-phone">Free to download on iPhone, iPad and Android.</p>
+  <div class="qrs">
+    <div class="qr"><img src="qr-ios.svg" alt="QR code for the App Store"><span>iPhone</span></div>
+    <div class="qr"><img src="qr-android.svg" alt="QR code for Google Play"><span>Android</span></div>
+  </div>
+  <div class="buttons" data-store-buttons>
+      <a class="btn btn-primary" data-store="ios" href="https://apps.apple.com/us/app/musicmergers/id6805551376" target="_blank" rel="noopener">App Store <small>iPhone and iPad</small></a>
+      <a class="btn btn-ghost" data-store="android" href="https://play.google.com/store/apps/details?id=com.musicmergers.app" target="_blank" rel="noopener">Google Play <small>Android</small></a>
+    </div>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

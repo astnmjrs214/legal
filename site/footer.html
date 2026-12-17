@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  .section { justify-content: center; gap: 18px; }
+  .official { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .official strong { color: var(--text); }
+  .official svg { flex: 0 0 22px; width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.8; margin-top: 1px; }
+  .bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px; }
+  nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  nav a:hover { color: var(--text); }
+  .copy { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<footer class="section">
+  <div class="official card">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+    <p style="margin:0"><strong>The official app.</strong> Music Mergers is on the App Store (ID 6805551376) and Google Play (com.musicmergers.app). Our only website is musicmergers.app.</p>
+  </div>
+  <div class="bottom">
+    <nav>
+      <a href="https://legal.musicmergers.app/terms.html" target="_blank" rel="noopener">Terms</a>
+      <a href="https://legal.musicmergers.app/privacy.html" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://legal.musicmergers.app/dmca.html" target="_blank" rel="noopener">Copyright and DMCA</a>
+      <a href="https://legal.musicmergers.app/trust.html" target="_blank" rel="noopener">How we protect your music</a>
+      <a href="mailto:aston@triplemgrp.com">Contact</a>
+    </nav>
+    <span class="copy">© 2026 Music Mergers Marketing Group. Texas, USA.</span>
+  </div>
+</footer>
+</body>
+</html>

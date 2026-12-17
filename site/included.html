@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What every release gets</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  .row { grid-template-columns: repeat(5, 1fr); }
+  .icon { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(227,184,102,0.1); border: 1px solid rgba(227,184,102,0.28); margin-bottom: 14px; }
+  .icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 980px) and (min-width: 721px) { .row { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<main class="section">
+  <p class="eyebrow">Included in every membership</p>
+  <h2>More than distribution.</h2>
+  <p class="lead">Other services upload your song and stop there. Here, every release comes with people working on it.</p>
+  <div class="row">
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l14-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-4"/></svg></div><h3>A marketing team</h3><p>Release planning, pitching and promotion on every release, not just the first.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></svg></div><h3>Sample clearance</h3><p>Used a sample? Tell the team and they handle the clearance.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Heard by A&amp;Rs</h3><p>Vetted A&amp;Rs listen every day, and their offers land in your inbox.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Yours to keep</h3><p>You keep ownership and 70% of royalties. We never train AI on your music.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Unlimited, for good</h3><p>Release as much as you want. Your music stays up even if you cancel.</p></div>
+  </div>
+  <p class="swipe-hint">Swipe for more</p>
+</main>
+</body>
+</html>

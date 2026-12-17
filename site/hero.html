@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Mergers</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  .hero { flex-direction: row; align-items: center; gap: clamp(20px, 5vw, 64px); }
+  .hero-copy { flex: 1 1 0; display: flex; flex-direction: column; gap: clamp(12px, 2.4vh, 22px); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { height: clamp(18px, 3vh, 26px); }
+  .brand span { font: 600 14px 'Inter', sans-serif; color: var(--muted); }
+  h1 { font-weight: 900; font-size: clamp(34px, min(6.2vw, 9.5vh), 76px); line-height: 0.98; }
+  .hero-phone { flex: 0 0 auto; height: min(86vh, 620px); position: relative; }
+  .hero-phone .phone { height: 100%; }
+  .glow { position: absolute; inset: 10% -25%; background: radial-gradient(closest-side, rgba(227,184,102,0.18), transparent 70%); z-index: -1; }
+  .fine { color: var(--muted); font-size: 12px; margin: 0; }
+  @media (max-width: 720px) {
+    .hero { flex-direction: column; justify-content: center; align-items: stretch; text-align: left; }
+    .hero-copy { flex: 0 0 auto; }
+    .hero-phone { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="section hero">
+  <div class="hero-copy">
+    <div class="brand"><img src="mark.svg" alt="Music Mergers"><span>For artists, songwriters, producers and A&amp;Rs</span></div>
+    <h1>Where independent talent meets <span class="gold">industry opportunity.</span></h1>
+    <p class="lead">Release unlimited music with a marketing team behind it, get heard by vetted A&amp;Rs, and keep what you make.</p>
+    <div class="buttons" data-store-buttons>
+      <a class="btn btn-primary" data-store="ios" href="https://apps.apple.com/us/app/musicmergers/id6805551376" target="_blank" rel="noopener">App Store <small>iPhone and iPad</small></a>
+      <a class="btn btn-ghost" data-store="android" href="https://play.google.com/store/apps/details?id=com.musicmergers.app" target="_blank" rel="noopener">Google Play <small>Android</small></a>
+    </div>
+    <p class="fine">Free to download. Membership from $9.99 a month.</p>
+  </div>
+  <div class="hero-phone" aria-hidden="true"><div class="glow"></div><div class="phone"><img src="screen-05.jpg" alt=""></div></div>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the app</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  .gallery { display: flex; gap: clamp(12px, 2vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; flex: 1 1 auto; min-height: 0; align-items: stretch; }
+  .gallery::-webkit-scrollbar { display: none; }
+  figure { margin: 0; flex: 0 0 auto; height: 100%; display: flex; flex-direction: column; gap: 10px; scroll-snap-align: start; }
+  figure .phone { height: calc(100% - 28px); }
+  figcaption { font: 600 14px 'Inter', sans-serif; color: var(--muted); text-align: center; }
+  .head { display: flex; flex-direction: column; gap: 8px; }
+</style>
+</head>
+<body>
+<main class="section" style="justify-content:flex-start">
+  <div class="head">
+    <p class="eyebrow">Inside the app</p>
+    <h2>See it for yourself.</h2>
+  </div>
+  <div class="gallery">
+    <figure><div class="phone"><img src="screen-01.jpg" alt="Releasing music in the app"></div><figcaption>Release everywhere</figcaption></figure>
+    <figure><div class="phone"><img src="screen-07.jpg" alt="A release marketing plan"></div><figcaption>Roll out like a label</figcaption></figure>
+    <figure><div class="phone"><img src="screen-05.jpg" alt="Building a press kit for A&amp;Rs"></div><figcaption>Built for A&amp;R ears</figcaption></figure>
+    <figure><div class="phone"><img src="screen-02.jpg" alt="Making cover art"></div><figcaption>Store-ready artwork</figcaption></figure>
+    <figure><div class="phone"><img src="screen-04.jpg" alt="Writing and recording ideas"></div><figcaption>Never lose a take</figcaption></figure>
+    <figure><div class="phone"><img src="screen-09.jpg" alt="A record of what you made"></div><figcaption>Proof of what you made</figcaption></figure>
+  </div>
+</main>
+</body>
+</html>

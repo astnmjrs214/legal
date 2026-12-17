@@ -1,0 +1,119 @@
+/*
+ * Landing page sections for www.musicmergers.app (Google Sites).
+ *
+ * Each section is its own page, embedded in Google Sites as one iframe. Google
+ * Sites gives every embed a fixed box, so each section FITS ITS BOX instead of
+ * scrolling inside it: sizes come from the box itself (vw, vh, clamp), and on
+ * a narrow screen rows become swipeable instead of stacking taller.
+ *
+ * Brand: navy chassis, brass gold from the logo, Archivo for display, Inter
+ * for reading, portal colours only as small marks. Sentence case, no em dashes.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #0b0f17;
+  --panel: #121826;
+  --panel-2: #172033;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #e9edf5;
+  --muted: #9aa6bd;
+  --gold: #e3b866;
+  --gold-grad: linear-gradient(100deg, #ebc17d 0%, #f4e8d9 38%, #c08329 72%, #eabe81 100%);
+  --artist: #4ea8e8;
+  --songwriter: #e0874a;
+  --producer: #a27cf2;
+  --anr: #3cc08c;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden; /* a section never scrolls inside its Google Sites box */
+}
+a { color: inherit; }
+
+.section {
+  height: 100vh;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vh, 40px) clamp(18px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(10px, 2.4vh, 22px);
+}
+.section > * { min-width: 0; max-width: 100%; }
+.section > .row { max-width: none; }
+h1, h2, .lead { overflow-wrap: break-word; }
+
+.eyebrow {
+  font: 700 clamp(11px, 1.6vh, 13px) / 1 'Inter', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0;
+}
+h1, h2, h3 { font-family: 'Archivo', sans-serif; margin: 0; letter-spacing: -0.02em; }
+h2 { font-weight: 800; font-size: clamp(26px, min(4.6vw, 7vh), 46px); line-height: 1.05; }
+.lead { color: var(--muted); font-size: clamp(14px, min(1.8vw, 2.6vh), 18px); line-height: 1.5; margin: 0; max-width: 60ch; }
+.gold { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Buttons: plain text buttons (swap in the official store badges if preferred). */
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: 999px;
+  font: 600 15px/1 'Inter', sans-serif; text-decoration: none;
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--gold); color: #141006; }
+.btn-primary:hover { background: #ecc77f; }
+.btn-ghost { border: 1px solid rgba(255, 255, 255, 0.22); color: var(--text); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.06); }
+.btn small { font-weight: 500; opacity: .75; }
+
+/* Cards */
+.card {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(14px, 2.4vh, 22px);
+}
+.card h3 { font-size: clamp(16px, min(1.8vw, 2.6vh), 19px); font-weight: 700; margin-bottom: 6px; }
+.card p { margin: 0; color: var(--muted); font-size: clamp(13px, min(1.5vw, 2.2vh), 15px); line-height: 1.5; }
+.mark { width: 28px; height: 3px; border-radius: 3px; margin-bottom: 12px; }
+
+/* A row of cards: a grid on wide screens, a swipeable row on phones. */
+.row { display: grid; gap: 12px; }
+.swipe-hint { display: none; color: var(--muted); font-size: 12px; }
+
+/* Phone frame around a real app screen. */
+.phone {
+  aspect-ratio: 1206 / 2622;
+  border-radius: 13% / 6%;
+  padding: 2.4%;
+  background: #05070b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(227, 184, 102, 0.06);
+}
+.phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 11% / 5%; display: block; }
+
+@media (max-width: 720px) {
+  .row {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 calc(-1 * clamp(18px, 4vw, 48px)); padding: 0 clamp(18px, 4vw, 48px) 4px;
+    scrollbar-width: none;
+  }
+  .row::-webkit-scrollbar { display: none; }
+  .row > * { flex: 0 0 78%; scroll-snap-align: start; }
+  .swipe-hint { display: block; }
+  .btn { flex: 1 1 auto; }
+}

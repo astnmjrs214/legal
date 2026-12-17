@@ -108,7 +108,7 @@ h2 { font-weight: 800; font-size: clamp(26px, min(4.6vw, 7vh), 46px); line-heigh
 
 @media (max-width: 720px) {
   .row {
-    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(18px, 4vw, 48px);
     margin: 0 calc(-1 * clamp(18px, 4vw, 48px)); padding: 0 clamp(18px, 4vw, 48px) 4px;
     scrollbar-width: none;
   }
